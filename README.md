@@ -19,13 +19,13 @@ This project aims to be the **Single Source of Truth** for Sri Lankan Foreign Ex
 - **Data Normalization**: We handle the mess. Whether a bank calls it "US DOLLAR" or "USD", it's standardized here.
 - **Automated Database**: Runs daily via GitHub Actions; no manual execution required.
 - **Data History**: View the entire history of rates in the `data/fxrates_master.csv` file.
-- **Developer First**: Clean CSV outputs and Docker support for easy integration into your own apps.
+- **Developer First**: Clean CSV outputs for easy integration into your own apps.
 
 ---
 
 ## 📊 Data Access
 The "database" for this project is stored as a flat-file CSV:
-📍 **[data/fxrates_master.csv](file:///Users/rithikahettiarachchi/Documents/Projects/sriLankaFXRates/sri-lankan-exchange-rates/data/fxrates_master.csv)**
+📍 **[data/fxrates_master.csv](data/fxrates_master.csv)**
 
 This file is automatically updated every morning at **09:30 AM SL Time**. You can pull this repo at any time to get the latest historical data.
 
@@ -34,12 +34,12 @@ This file is automatically updated every morning at **09:30 AM SL Time**. You ca
 ## 🛠 Supported Banks
 | Bank | Status | Last Checked |
 | :--- | :--- | :--- |
-| **Nations Trust Bank (NTB)** | ✅ Operational | Daily |
-| **Bank of Ceylon (BOC)** | ✅ Operational | Daily |
-| **Sampath Bank** | ✅ Operational | Daily |
-| **Commercial Bank** | ✅ Operational | Daily |
-| **People's Bank** | ✅ Operational | Daily |
-| **Amana Bank** | ✅ Operational | Daily |
+| **Nations Trust Bank (NTB)** | Rate table missing in latest local test | 2027-01-01 |
+| **Bank of Ceylon (BOC)** | Scheduled | Daily |
+| **Sampath Bank** | Scheduled | Daily |
+| **Commercial Bank** | HTTP 403 in latest local test | 2027-01-01 |
+| **People's Bank** | Scheduled | Daily |
+| **Amana Bank** | Scheduled | Daily |
 | **HNB** | 📅 Roadmap | - |
 | **Seylan Bank** | 📅 Roadmap | - |
 | **NDB Bank** | 📅 Roadmap | - |
@@ -87,7 +87,7 @@ pytest
 ---
 
 ## 🤝 Contributing & Feature Development
-We believe in open transparency and community-driven development. Beyond adding new bank scrapers, we welcome **Merge Requests (MRs)** and **Issues** for any features you believe would make this tool more useful for the Sri Lankan community:
+We believe in open transparency and community-driven development. Beyond adding new bank scrapers, we welcome **Pull Requests (PRs)** and **Issues** for any features you believe would make this tool more useful for the Sri Lankan community:
 
 - **Analysis Tools**: Functions to identify the "Best Rate of the Day."
 - **API Development**: Exposing the data via a lightweight FastAPI or Flask wrapper.
@@ -98,5 +98,8 @@ If you have an idea that can help Sri Lankans manage their money better, open an
 
 ---
 
-## ⚖️ License
-This project is open-source and available under the [MIT License](LICENSE).
+## License
+
+The original source code is licensed under the [GNU General Public License, version 3 only](LICENSE) (GPL-3.0-only). Third-party dependencies, datasets and models retain their own terms.
+
+The [FX dataset metadata](data/dataset-metadata.json) continues to specify CC0-1.0 for the data.

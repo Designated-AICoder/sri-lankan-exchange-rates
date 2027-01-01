@@ -6,3 +6,6 @@ __pycache__/
 .env
 # Track the master data file
 !data/fxrates_master.csv
+logs/
+*.log
+hnb_source.html
